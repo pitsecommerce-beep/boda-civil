@@ -57,15 +57,14 @@
       if (!d || !d.clabe) return;
       var modalGifts = document.getElementById('modal-gifts');
       if (!modalGifts) return;
-      var anchor = Array.prototype.find.call(modalGifts.querySelectorAll('p strong'), function (el) {
-        return /concepto/i.test(el.textContent);
-      });
+      var slot = document.getElementById('gift-bank-slot');
       var box = document.createElement('span');
       box.className = 'gift-bank';
       box.innerHTML =
         (d.banco ? '<strong>Banco:</strong> ' + esc(d.banco) + '<br>' : '') +
         (d.titular ? '<strong>Titular:</strong> ' + esc(d.titular) + '<br>' : '') +
         '<strong>CLABE:</strong> <span style="letter-spacing:.06em">' + esc(d.clabe) + '</span><br>' +
+        '<small>Concepto: “regalo boda civil”</small><br>' +
         '<button type="button" class="btn" style="display:inline-block;margin:.8rem auto 0;padding:.5rem 1rem">Copiar CLABE</button><br><br>';
       var btn = box.querySelector('button');
       btn.addEventListener('click', function () {
@@ -74,7 +73,7 @@
           setTimeout(function () { btn.textContent = 'Copiar CLABE'; }, 2000);
         });
       });
-      if (anchor) anchor.parentNode.insertBefore(box, anchor);
+      if (slot) slot.appendChild(box);
       else modalGifts.querySelector('.modal-content p').appendChild(box);
     })
     .catch(function () {});
