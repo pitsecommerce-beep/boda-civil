@@ -140,7 +140,7 @@
 
   function confirmado(guest, personas) {
     show(
-      '<h2>¡Gracias, ' + esc(guest.nombre) + '!</h2>' +
+      '<h2>¡Gracias, ' + esc(String(guest.nombre || '').trim().split(/\s+/)[0]) + '!</h2>' +
       '<p>Tu asistencia quedó confirmada' + (personas > 1 ? ' para ' + personas + ' personas' : '') + '.<br><br>Nos dará mucho gusto verte el 13 de marzo.</p>' +
       '<button class="rsvp-link" type="button">¿Al final no podrás asistir? Avísanos aquí</button>'
     );
